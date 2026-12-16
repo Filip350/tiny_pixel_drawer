@@ -1,21 +1,10 @@
 #include <fstream>
 #include <cstring>
-#include <cstdlib>
-#include <utility>
 
 #include "tga.h"
 #include "drawing.h"
 
 TGA_Header header{};
-
-void save_tga_image(unsigned char* data){
-  std::ofstream file("output.tga", std::ios::binary);
-  if(file.is_open()){
-    file.write(reinterpret_cast<const char*>(&header), sizeof(header));
-    file.write(reinterpret_cast<const char*>(data), header.width*header.height*(header.bitsperpixel >> 3));
-  }
-  file.close();
-}
 
 int main(){
   header.datatypecode = 2;
@@ -34,9 +23,9 @@ int main(){
     std::memcpy(data+i*4,&black,4);
   }
 
-  draw_line(white, 10, 50, 90, 50, data, header);
+  draw_line(white, 10, 00, 90, 90, data, header);
 
-  save_tga_image(data);
+  save_tga_image(data, header);
   delete[] data;
 
   return 0;

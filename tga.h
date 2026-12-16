@@ -18,4 +18,6 @@ struct TGA_Header{
 };
 #pragma pack(pop)
 
+void save_tga_image(unsigned char* data, TGA_Header header);
+
 #endif
